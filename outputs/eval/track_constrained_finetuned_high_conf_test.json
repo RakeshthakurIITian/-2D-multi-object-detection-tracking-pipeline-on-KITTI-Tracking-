@@ -1,0 +1,130 @@
+{
+  "Car": {
+    "combined": {
+      "HOTA": 49.428,
+      "DetA": 41.967,
+      "AssA": 58.451,
+      "MOTA": 48.052,
+      "IDF1": 62.379,
+      "IDSW": 52,
+      "Frag": 108,
+      "CLR_TP": 2271,
+      "CLR_FN": 2016,
+      "CLR_FP": 159
+    },
+    "per_sequence": {
+      "0001": {
+        "HOTA": 55.606,
+        "DetA": 49.861,
+        "AssA": 62.173,
+        "MOTA": 55.81,
+        "IDF1": 71.083,
+        "IDSW": 23,
+        "Frag": 72,
+        "CLR_TP": 1434,
+        "CLR_FN": 838,
+        "CLR_FP": 143
+      },
+      "0004": {
+        "HOTA": 58.937,
+        "DetA": 61.331,
+        "AssA": 56.822,
+        "MOTA": 71.094,
+        "IDF1": 77.139,
+        "IDSW": 22,
+        "Frag": 26,
+        "CLR_TP": 578,
+        "CLR_FN": 190,
+        "CLR_FP": 10
+      },
+      "0014": {
+        "HOTA": 36.244,
+        "DetA": 29.146,
+        "AssA": 45.2,
+        "MOTA": 35.28,
+        "IDF1": 51.943,
+        "IDSW": 6,
+        "Frag": 9,
+        "CLR_TP": 153,
+        "CLR_FN": 258,
+        "CLR_FP": 2
+      },
+      "0016": {
+        "HOTA": 11.298,
+        "DetA": 7.938,
+        "AssA": 16.083,
+        "MOTA": 12.081,
+        "IDF1": 12.051,
+        "IDSW": 1,
+        "Frag": 1,
+        "CLR_TP": 106,
+        "CLR_FN": 730,
+        "CLR_FP": 4
+      }
+    }
+  },
+  "Pedestrian": {
+    "combined": {
+      "HOTA": 21.106,
+      "DetA": 16.443,
+      "AssA": 27.118,
+      "MOTA": 19.956,
+      "IDF1": 33.658,
+      "IDSW": 14,
+      "Frag": 88,
+      "CLR_TP": 485,
+      "CLR_FN": 1780,
+      "CLR_FP": 19
+    },
+    "per_sequence": {
+      "0001": {
+        "HOTA": 5.246,
+        "DetA": 4.953,
+        "AssA": 5.573,
+        "MOTA": 4.717,
+        "IDF1": 8.929,
+        "IDSW": 1,
+        "Frag": 0,
+        "CLR_TP": 6,
+        "CLR_FN": 100,
+        "CLR_FP": 0
+      },
+      "0004": {
+        "HOTA": 11.713,
+        "DetA": 5.722,
+        "AssA": 23.985,
+        "MOTA": 7.812,
+        "IDF1": 14.493,
+        "IDSW": 0,
+        "Frag": 0,
+        "CLR_TP": 5,
+        "CLR_FN": 59,
+        "CLR_FP": 0
+      },
+      "0014": {
+        "HOTA": 1.799,
+        "DetA": 2.298,
+        "AssA": 1.487,
+        "MOTA": 1.653,
+        "IDF1": 3.2,
+        "IDSW": 2,
+        "Frag": 1,
+        "CLR_TP": 4,
+        "CLR_FN": 117,
+        "CLR_FP": 0
+      },
+      "0016": {
+        "HOTA": 22.44,
+        "DetA": 18.246,
+        "AssA": 27.626,
+        "MOTA": 22.29,
+        "IDF1": 36.866,
+        "IDSW": 11,
+        "Frag": 87,
+        "CLR_TP": 470,
+        "CLR_FN": 1504,
+        "CLR_FP": 19
+      }
+    }
+  }
+}

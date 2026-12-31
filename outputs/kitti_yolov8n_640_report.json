@@ -1,0 +1,22 @@
+{
+  "mode": "full",
+  "run_name": "kitti_yolov8n_640",
+  "gpu": "cpu",
+  "total_vram_mb": 0.0,
+  "peak_vram_mb": 0.0,
+  "epochs_run": 30,
+  "batch_size": 2,
+  "imgsz": 640,
+  "elapsed_seconds": 124608.33,
+  "seconds_per_epoch": 4153.61,
+  "projected_full_run_epochs": 30,
+  "projected_full_run_minutes": 2076.81,
+  "save_dir": "C:\\Users\\rakesh\\OneDrive\\Desktop\\KITTI\\KITTI-2D-Multi-Object-Detection-Tracking-Pipeline\\outputs\\train\\kitti_yolov8n_640",
+  "metrics": {
+    "metrics/precision(B)": 0.78138,
+    "metrics/recall(B)": 0.51934,
+    "metrics/mAP50(B)": 0.60583,
+    "metrics/mAP50-95(B)": 0.33641,
+    "fitness": 0.33641
+  }
+}

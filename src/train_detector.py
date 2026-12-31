@@ -71,7 +71,7 @@ def main() -> None:
             batch=batch,
             imgsz=imgsz,
             device=device,
-            amp=bool(det["amp"]),
+            amp=bool(det["amp"]) if device != "cpu" else False,
             workers=int(det["workers"]),
             seed=int(cfg["project"]["seed"]),
             project=str(Path(cfg["project"]["root"]) / "outputs" / "train"),

@@ -1,14 +1,14 @@
 project:
   name: KITTI-Tracking-2D
-  root: E:/KITTI-Tracking-2D
+  root: C:/Users/rakesh/OneDrive/Desktop/KITTI/KITTI-2D-Multi-Object-Detection-Tracking-Pipeline
   seed: 42
 
 data:
-  raw_root: E:/KITTI-Tracking-2D/data/raw
-  image_dir: E:/KITTI-Tracking-2D/data/raw/training/image_02
-  label_dir: E:/KITTI-Tracking-2D/data/raw/training/label_02
-  yolo_dir: E:/KITTI-Tracking-2D/data/yolo
-  splits_path: E:/KITTI-Tracking-2D/configs/splits.json
+  raw_root: C:/KITTI_dataset/data/raw
+  image_dir: C:/KITTI_dataset/data/raw/training/data_tracking_image_2/training/image_02
+  label_dir: C:/KITTI_dataset/data/raw/training/data_tracking_label_2/training/label_02
+  yolo_dir: C:/KITTI_dataset/data/yolo
+  splits_path: C:/Users/rakesh/OneDrive/Desktop/KITTI/KITTI-2D-Multi-Object-Detection-Tracking-Pipeline/configs/splits.json  
   num_sequences: 21
   split_counts:
     train: 13
