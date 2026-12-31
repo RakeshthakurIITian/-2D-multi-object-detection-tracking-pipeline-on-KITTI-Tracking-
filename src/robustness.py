@@ -16,7 +16,7 @@ import cv2
 import numpy as np
 import yaml
 
-from evaluate_detection import compute_iou
+from track import iou_matrix, linear_assign
 from kitti_io import KittiLabel, read_kitti_labels
 
 
@@ -90,18 +90,16 @@ def analyze_sequence_class(
     gt_match: Dict[Tuple[int, int], Optional[int]] = {}  # (frame, gt_id) -> pred_id or None
     occ_stats = defaultdict(lambda: {"gt": 0, "matched": 0})
     size_stats = defaultdict(lambda: {"gt": 0, "matched": 0})
-    scale_shift_stats = {"stable": {"pairs": 0, "id_kept": 0}, "rapid_shift": {"pairs": 0, "id_kept": 0}}
+    scale_shift_stats = {"stable": {"pairs": 0, "both_matched": 0, "id_kept": 0}, "rapid_shift": {"pairs": 0, "both_matched": 0, "id_kept": 0}}
 
     for fr, fg_list in gt_by_frame.items():
         pr_list = pred_by_frame.get(fr, [])
         pr_boxes = np.array([p.bbox_xyxy for p in pr_list], dtype=np.float32) if pr_list else np.zeros((0, 4), dtype=np.float32)
-        for g in fg_list:
-            matched_pred_id: Optional[int] = None
-            if len(pr_boxes) > 0:
-                ious = compute_iou(np.array(g.bbox_xyxy, dtype=np.float32), pr_boxes)
-                j = int(np.argmax(ious))
-                if float(ious[j]) >= iou_thresh:
-                    matched_pred_id = pr_list[j].track_id
+        overlaps = iou_matrix(np.array([g.bbox_xyxy for g in fg_list]), pr_boxes)
+        pairs, _, _ = linear_assign(1.0 - overlaps, 1.0 - iou_thresh)
+        ids = {i: pr_list[j].track_id for i, j in pairs}
+        for i, g in enumerate(fg_list):
+            matched_pred_id = ids.get(i)
             gt_match[(fr, g.track_id)] = matched_pred_id
             occ_stats[g.occluded]["gt"] += 1
             occ_stats[g.occluded]["matched"] += int(matched_pred_id is not None)
@@ -114,36 +112,37 @@ def analyze_sequence_class(
     for l in gts:
         by_gt_id[l.track_id].append(l)
 
-    reappear_events = 0
-    reappear_recovered = 0
+    # Score the first visible return. A qualifying event must be contiguous:
+    # visible -> partial/large occlusion -> visible. Unknown state breaks it.
+    reappear_events = reappear_recovered = returned = known_before = 0
     for tid, track in by_gt_id.items():
-        track = sorted(track, key=lambda x: x.frame)
-        last_seen_pred_id: Optional[int] = None
-        was_occluded = False
-        prev_obs: Optional[KittiLabel] = None
-        for g in track:
-            pid = gt_match.get((g.frame, tid))
-            if g.occluded in (1, 2):
-                was_occluded = True
-            elif was_occluded and last_seen_pred_id is not None and pid is not None:
-                reappear_events += 1
-                if pid == last_seen_pred_id:
-                    reappear_recovered += 1
-                was_occluded = False
-            elif was_occluded and pid is not None and last_seen_pred_id is None:
-                was_occluded = False
-
-            if prev_obs is not None and g.frame == prev_obs.frame + 1:
-                prev_pid = gt_match.get((prev_obs.frame, tid))
-                if prev_pid is not None and pid is not None and prev_obs.height_2d > 1.0 and g.height_2d > 1.0:
-                    dlogh = abs(np.log(g.height_2d / prev_obs.height_2d))
-                    bucket = "rapid_shift" if dlogh >= 0.08 else "stable"
-                    scale_shift_stats[bucket]["pairs"] += 1
-                    scale_shift_stats[bucket]["id_kept"] += int(prev_pid == pid)
-
-            if pid is not None:
-                last_seen_pred_id = pid
-            prev_obs = g
+        ordered = sorted(track, key=lambda g: g.frame)
+        before = None
+        previous = None
+        for g in ordered:
+            pid = gt_match[(g.frame, tid)]
+            if previous is None or previous.frame + 1 != g.frame:
+                before = None
+            else:
+                previous_id = gt_match[(previous.frame, tid)]
+                if previous.height_2d > 0 and g.height_2d > 0:
+                    change = abs(np.log(g.height_2d / previous.height_2d))
+                    stats = scale_shift_stats["rapid_shift" if change >= 0.08 else "stable"]
+                    stats["pairs"] += 1
+                    if previous_id is not None and pid is not None:
+                        stats["both_matched"] += 1
+                        stats["id_kept"] += int(previous_id == pid)
+                if g.occluded in (1, 2) and previous.occluded == 0:
+                    before = previous
+                if g.occluded == 0 and before is not None:
+                    initial_id = gt_match[(before.frame, tid)]
+                    reappear_events += 1
+                    known_before += int(initial_id is not None)
+                    returned += int(pid is not None)
+                    reappear_recovered += int(initial_id is not None and initial_id == pid)
+            if g.occluded not in (1, 2):
+                before = None
+            previous = g
 
     return {
         "occlusion_recall": {
@@ -152,6 +151,9 @@ def analyze_sequence_class(
         },
         "occlusion_reappearance": {
             "events": reappear_events,
+            "matched_on_return": returned,
+            "matched_before": known_before,
+            "conditional_recovery_rate": reappear_recovered / known_before if known_before else None,
             "recovered": reappear_recovered,
             "recovery_rate": round(reappear_recovered / max(1, reappear_events), 4) if reappear_events else None,
         },
@@ -160,7 +162,7 @@ def analyze_sequence_class(
             for k, v in size_stats.items()
         },
         "scale_shift_id_continuity": {
-            k: {**v, "id_kept_rate": round(v["id_kept"] / max(1, v["pairs"]), 4) if v["pairs"] else None}
+            k: {**v, "conditional_id_kept_rate": v["id_kept"] / v["both_matched"] if v["both_matched"] else None, "id_kept_rate": round(v["id_kept"] / max(1, v["pairs"]), 4) if v["pairs"] else None}
             for k, v in scale_shift_stats.items()
         },
     }
@@ -188,7 +190,7 @@ def main() -> None:
     for seq_id in seq_ids:
         gt_lbls = read_kitti_labels(label_dir / f"{seq_id}.txt")
         pred_path = args.pred_dir / f"{seq_id}.txt"
-        pred_lbls = read_kitti_labels(pred_path) if pred_path.is_file() else []
+        pred_lbls = read_kitti_labels(pred_path)
         seq_res: Dict = {
             "classes": {cls: analyze_sequence_class(gt_lbls, pred_lbls, cls) for cls in classes}
         }
@@ -207,7 +209,7 @@ def main() -> None:
             }
         results["sequences"][seq_id] = seq_res
 
-    out_path = Path(cfg["project"]["root"]) / "outputs" / "eval" / f"robustness_{args.pred_dir.name}_{args.split}.json"
+    out_path = Path(cfg["project"]["root"]) / "outputs" / "matching_corrections" / "eval" / f"robustness_{args.pred_dir.name}_{args.split}.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)

@@ -1,6 +1,6 @@
 """Frame-level 2D object detection evaluation (AP50, AP50-95, Precision, Recall).
 
-Ignore policy (matching KITTI Tracking conventions):
+Local AP protocol (per-class distractors and DontCare ignored using IoU):
   - For Car: `Van` and `DontCare` boxes are ignored (predictions matching them are neither TP nor FP).
   - For Pedestrian: `Person_sitting` and `DontCare` boxes are ignored.
 """
@@ -48,9 +48,11 @@ def evaluate_class_ap(
     ig_by_key: Dict[Tuple[str, int], np.ndarray],
     preds: List[Tuple[str, int, float, np.ndarray]],
     iou_thresh: float,
-) -> Tuple[float, np.ndarray, np.ndarray, np.ndarray]:
+) -> Tuple[float | None, np.ndarray, np.ndarray, np.ndarray]:
     n_gt = sum(len(v) for v in gt_by_key.values())
-    if n_gt == 0 or not preds:
+    if n_gt == 0:
+        return None, np.zeros((0,)), np.zeros((0,)), np.zeros((0,))
+    if not preds:
         return 0.0, np.zeros((0,)), np.zeros((0,)), np.zeros((0,))
 
     preds_sorted = sorted(preds, key=lambda x: x[2], reverse=True)
@@ -67,19 +69,16 @@ def evaluate_class_ap(
         best_j = -1
         if gts is not None and len(gts) > 0:
             ious = compute_iou(box, gts)
-            best_j = int(np.argmax(ious))
-            best_iou = float(ious[best_j])
+            eligible = np.flatnonzero(~matched[key])
+            if len(eligible):
+                best_j = int(eligible[np.argmax(ious[eligible])])
+                best_iou = float(ious[best_j])
 
         if best_iou >= iou_thresh and best_j >= 0:
-            if not matched[key][best_j]:
-                matched[key][best_j] = True
-                tps.append(1.0)
-                fps.append(0.0)
-                scores.append(score)
-            else:
-                tps.append(0.0)
-                fps.append(1.0)
-                scores.append(score)
+            matched[key][best_j] = True
+            tps.append(1.0)
+            fps.append(0.0)
+            scores.append(score)
         else:
             # Check ignore regions (Van, Person_sitting, DontCare)
             ignored = False
@@ -152,7 +151,7 @@ def main() -> None:
                         preds.append((seq_id, fr, float(d["score"]), np.array(d["bbox"], dtype=np.float32)))
 
         aps = []
-        pr_info = {}
+        pr_info = {"precision": 0.0, "recall": 0.0 if gt_by_key else None}
         for iou_t in iou_list:
             ap, recs, precs, scores = evaluate_class_ap(gt_by_key, ig_by_key, preds, iou_t)
             aps.append(ap)
@@ -167,12 +166,12 @@ def main() -> None:
         report["classes"][cls_name] = {
             "num_gt": sum(len(v) for v in gt_by_key.values()),
             "num_preds": len(preds),
-            "AP50": round(float(aps[0]), 4),
-            "AP50_95": round(float(np.mean(aps)), 4),
+            "AP50": round(aps[0], 4) if aps[0] is not None else None,
+            "AP50_95": round(float(np.mean(aps)), 4) if aps[0] is not None else None,
             **pr_info,
         }
 
-    out_path = Path(cfg["project"]["root"]) / "outputs" / "eval" / f"det_{args.det_dir.name}_{args.split}.json"
+    out_path = Path(cfg["project"]["root"]) / "outputs" / "matching_corrections" / "eval" / f"det_{args.det_dir.name}_{args.split}.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)

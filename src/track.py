@@ -106,12 +106,20 @@ def linear_assign(cost_matrix: np.ndarray, cost_thresh: float) -> Tuple[List[Tup
     n_rows, n_cols = cost_matrix.shape
     if n_rows == 0 or n_cols == 0:
         return [], list(range(n_rows)), list(range(n_cols))
-    row_ind, col_ind = linear_sum_assignment(cost_matrix)
+    # A rectangular assignment always selects min(rows, cols) edges.
+    # Give each infeasible edge a cost above the sum of all feasible costs:
+    # minimizing then maximizes feasible pair count before minimizing distance.
+    feasible = np.isfinite(cost_matrix) & (cost_matrix <= cost_thresh)
+    costs = np.full(cost_matrix.shape, min(n_rows, n_cols) + 1.0)
+    if np.any(feasible):
+        values = cost_matrix[feasible].astype(float)
+        costs[feasible] = (values - values.min()) / max(1.0, float(np.ptp(values)))
+    row_ind, col_ind = linear_sum_assignment(costs)
     matches: List[Tuple[int, int]] = []
     unmatched_rows = set(range(n_rows))
     unmatched_cols = set(range(n_cols))
     for r, c in zip(row_ind, col_ind):
-        if cost_matrix[r, c] <= cost_thresh:
+        if feasible[r, c]:
             matches.append((int(r), int(c)))
             unmatched_rows.discard(int(r))
             unmatched_cols.discard(int(c))
@@ -347,7 +355,7 @@ def main() -> None:
     else:
         seq_ids = split_data["splits"][args.split]
 
-    tag = f"{args.det_dir.name}_{args.mode}" + ("_cmc" if args.cmc else "")
+    tag = f"constrained_{args.det_dir.name}_{args.mode}" + ("_cmc" if args.cmc else "")
     out_dir = args.out_dir or (Path(cfg["project"]["root"]) / "outputs" / "tracks" / tag)
     out_dir.mkdir(parents=True, exist_ok=True)
     target_classes = list(cfg["data"]["target_classes"].keys())
@@ -373,6 +381,7 @@ def main() -> None:
         json.dump(
             {
                 "mode": args.mode,
+                "assignment": "maximum feasible cardinality then minimum cost",
                 "cmc": bool(args.cmc),
                 "det_dir": str(args.det_dir),
                 "split": args.split,
