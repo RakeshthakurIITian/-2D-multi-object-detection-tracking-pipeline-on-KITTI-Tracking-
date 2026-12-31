@@ -1,0 +1,23 @@
+{
+  "det_dir": "E:\\KITTI-Tracking-2D\\outputs\\detections\\finetuned",
+  "split": "test",
+  "conf_thresh": 0.5,
+  "classes": {
+    "Car": {
+      "num_gt": 4790,
+      "num_preds": 6304,
+      "AP50": 0.7992,
+      "AP50_95": 0.5539,
+      "precision": 0.925,
+      "recall": 0.6777
+    },
+    "Pedestrian": {
+      "num_gt": 2326,
+      "num_preds": 2669,
+      "AP50": 0.6418,
+      "AP50_95": 0.2955,
+      "precision": 0.9291,
+      "recall": 0.4226
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "mode": "bytetrack",
+  "cmc": true,
+  "det_dir": "E:\\KITTI-Tracking-2D\\outputs\\detections\\finetuned",
+  "split": "test",
+  "sequences": [
+    "0001",
+    "0004",
+    "0014",
+    "0016"
+  ],
+  "tracker": {
+    "high_thresh": 0.5,
+    "low_thresh": 0.1,
+    "new_track_thresh": 0.55,
+    "match_thresh": 0.8,
+    "low_match_thresh": 0.5,
+    "track_buffer": 30,
+    "min_box_area": 10.0
+  },
+  "assignment": "maximum feasible cardinality then minimum cost"
+}

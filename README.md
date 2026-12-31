@@ -6,6 +6,15 @@ Reproducible end-to-end 2D detection (**YOLOv8n**) and tracking (**ByteTrack** /
 
 [Download the editable draw.io diagram](docs/KITTI-pipeline.drawio). Open it in diagrams.net to follow the pipeline, locate the code, and compare corrected and historical metrics for cars and pedestrians.
 
+## Evaluation results
+
+The corrected evaluation reran all six tracker configurations on the same saved detections and four held-out drives (1,076 frames).
+
+| Run | Report | Results |
+| --- | --- | --- |
+| Original evaluation | [Original project report](REPORT.md) | [Original evaluation summaries](outputs/eval/) |
+| Corrected evaluation | [Side-by-side comparison for cars and pedestrians](outputs/matching_corrections/REPORT.md) | [Corrected metrics](outputs/matching_corrections/eval/) and [track predictions](outputs/matching_corrections/tracks/) |
+
 ## Scope & Protocol
 
 - **Classes:** `Car` (class 0) and `Pedestrian` (class 1). Original `label_02` files remain untouched for official KITTI/TrackEval evaluation (preserving `Van`, `Person_sitting`, `DontCare`, truncation, and occlusion fields).

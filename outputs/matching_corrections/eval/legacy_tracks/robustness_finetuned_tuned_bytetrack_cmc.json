@@ -1,0 +1,500 @@
+{
+  "0001": {
+    "Car": {
+      "occlusion_recall": {
+        "0": {
+          "gt": 858,
+          "matched": 810,
+          "recall": 0.9441
+        },
+        "1": {
+          "gt": 971,
+          "matched": 884,
+          "recall": 0.9104
+        },
+        "2": {
+          "gt": 750,
+          "matched": 461,
+          "recall": 0.6147
+        },
+        "3": {
+          "gt": 102,
+          "matched": 46,
+          "recall": 0.451
+        }
+      },
+      "occlusion_reappearance": {
+        "events": 8,
+        "matched_on_return": 7,
+        "matched_before": 6,
+        "conditional_recovery_rate": 1.0,
+        "recovered": 6,
+        "recovery_rate": 0.75
+      },
+      "size_recall": {
+        "large (>=100px)": {
+          "gt": 615,
+          "matched": 558,
+          "recall": 0.9073
+        },
+        "medium (40-100px)": {
+          "gt": 1296,
+          "matched": 1084,
+          "recall": 0.8364
+        },
+        "small (<40px)": {
+          "gt": 770,
+          "matched": 559,
+          "recall": 0.726
+        }
+      },
+      "scale_shift_id_continuity": {
+        "stable": {
+          "pairs": 2153,
+          "both_matched": 1689,
+          "id_kept": 1679,
+          "conditional_id_kept_rate": 0.9940793368857312,
+          "id_kept_rate": 0.7798
+        },
+        "rapid_shift": {
+          "pairs": 439,
+          "both_matched": 407,
+          "id_kept": 407,
+          "conditional_id_kept_rate": 1.0,
+          "id_kept_rate": 0.9271
+        }
+      }
+    },
+    "Pedestrian": {
+      "occlusion_recall": {
+        "0": {
+          "gt": 59,
+          "matched": 32,
+          "recall": 0.5424
+        },
+        "1": {
+          "gt": 5,
+          "matched": 2,
+          "recall": 0.4
+        },
+        "2": {
+          "gt": 48,
+          "matched": 13,
+          "recall": 0.2708
+        }
+      },
+      "occlusion_reappearance": {
+        "events": 0,
+        "matched_on_return": 0,
+        "matched_before": 0,
+        "conditional_recovery_rate": null,
+        "recovered": 0,
+        "recovery_rate": null
+      },
+      "size_recall": {
+        "medium (40-100px)": {
+          "gt": 59,
+          "matched": 15,
+          "recall": 0.2542
+        },
+        "large (>=100px)": {
+          "gt": 44,
+          "matched": 32,
+          "recall": 0.7273
+        },
+        "small (<40px)": {
+          "gt": 9,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "scale_shift_id_continuity": {
+        "stable": {
+          "pairs": 100,
+          "both_matched": 27,
+          "id_kept": 26,
+          "conditional_id_kept_rate": 0.9629629629629629,
+          "id_kept_rate": 0.26
+        },
+        "rapid_shift": {
+          "pairs": 9,
+          "both_matched": 7,
+          "id_kept": 7,
+          "conditional_id_kept_rate": 1.0,
+          "id_kept_rate": 0.7778
+        }
+      }
+    }
+  },
+  "0004": {
+    "Car": {
+      "occlusion_recall": {
+        "0": {
+          "gt": 371,
+          "matched": 368,
+          "recall": 0.9919
+        },
+        "1": {
+          "gt": 393,
+          "matched": 347,
+          "recall": 0.883
+        },
+        "2": {
+          "gt": 48,
+          "matched": 18,
+          "recall": 0.375
+        },
+        "3": {
+          "gt": 6,
+          "matched": 3,
+          "recall": 0.5
+        }
+      },
+      "occlusion_reappearance": {
+        "events": 0,
+        "matched_on_return": 0,
+        "matched_before": 0,
+        "conditional_recovery_rate": null,
+        "recovered": 0,
+        "recovery_rate": null
+      },
+      "size_recall": {
+        "medium (40-100px)": {
+          "gt": 247,
+          "matched": 235,
+          "recall": 0.9514
+        },
+        "large (>=100px)": {
+          "gt": 59,
+          "matched": 53,
+          "recall": 0.8983
+        },
+        "small (<40px)": {
+          "gt": 512,
+          "matched": 448,
+          "recall": 0.875
+        }
+      },
+      "scale_shift_id_continuity": {
+        "stable": {
+          "pairs": 630,
+          "both_matched": 553,
+          "id_kept": 553,
+          "conditional_id_kept_rate": 1.0,
+          "id_kept_rate": 0.8778
+        },
+        "rapid_shift": {
+          "pairs": 161,
+          "both_matched": 154,
+          "id_kept": 152,
+          "conditional_id_kept_rate": 0.987012987012987,
+          "id_kept_rate": 0.9441
+        }
+      }
+    },
+    "Pedestrian": {
+      "occlusion_recall": {
+        "0": {
+          "gt": 19,
+          "matched": 2,
+          "recall": 0.1053
+        },
+        "1": {
+          "gt": 34,
+          "matched": 13,
+          "recall": 0.3824
+        },
+        "2": {
+          "gt": 11,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "3": {
+          "gt": 1,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "occlusion_reappearance": {
+        "events": 1,
+        "matched_on_return": 0,
+        "matched_before": 0,
+        "conditional_recovery_rate": null,
+        "recovered": 0,
+        "recovery_rate": 0.0
+      },
+      "size_recall": {
+        "medium (40-100px)": {
+          "gt": 42,
+          "matched": 4,
+          "recall": 0.0952
+        },
+        "large (>=100px)": {
+          "gt": 20,
+          "matched": 11,
+          "recall": 0.55
+        },
+        "small (<40px)": {
+          "gt": 3,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "scale_shift_id_continuity": {
+        "stable": {
+          "pairs": 27,
+          "both_matched": 1,
+          "id_kept": 0,
+          "conditional_id_kept_rate": 0.0,
+          "id_kept_rate": 0.0
+        },
+        "rapid_shift": {
+          "pairs": 33,
+          "both_matched": 9,
+          "id_kept": 7,
+          "conditional_id_kept_rate": 0.7777777777777778,
+          "id_kept_rate": 0.2121
+        }
+      }
+    }
+  },
+  "0014": {
+    "Car": {
+      "occlusion_recall": {
+        "0": {
+          "gt": 198,
+          "matched": 171,
+          "recall": 0.8636
+        },
+        "1": {
+          "gt": 85,
+          "matched": 59,
+          "recall": 0.6941
+        },
+        "2": {
+          "gt": 170,
+          "matched": 73,
+          "recall": 0.4294
+        },
+        "3": {
+          "gt": 2,
+          "matched": 1,
+          "recall": 0.5
+        }
+      },
+      "occlusion_reappearance": {
+        "events": 1,
+        "matched_on_return": 0,
+        "matched_before": 0,
+        "conditional_recovery_rate": null,
+        "recovered": 0,
+        "recovery_rate": 0.0
+      },
+      "size_recall": {
+        "small (<40px)": {
+          "gt": 244,
+          "matched": 108,
+          "recall": 0.4426
+        },
+        "medium (40-100px)": {
+          "gt": 148,
+          "matched": 137,
+          "recall": 0.9257
+        },
+        "large (>=100px)": {
+          "gt": 63,
+          "matched": 59,
+          "recall": 0.9365
+        }
+      },
+      "scale_shift_id_continuity": {
+        "stable": {
+          "pairs": 411,
+          "both_matched": 254,
+          "id_kept": 246,
+          "conditional_id_kept_rate": 0.968503937007874,
+          "id_kept_rate": 0.5985
+        },
+        "rapid_shift": {
+          "pairs": 30,
+          "both_matched": 29,
+          "id_kept": 29,
+          "conditional_id_kept_rate": 1.0,
+          "id_kept_rate": 0.9667
+        }
+      }
+    },
+    "Pedestrian": {
+      "occlusion_recall": {
+        "0": {
+          "gt": 50,
+          "matched": 7,
+          "recall": 0.14
+        },
+        "1": {
+          "gt": 60,
+          "matched": 29,
+          "recall": 0.4833
+        },
+        "2": {
+          "gt": 12,
+          "matched": 3,
+          "recall": 0.25
+        }
+      },
+      "occlusion_reappearance": {
+        "events": 2,
+        "matched_on_return": 0,
+        "matched_before": 0,
+        "conditional_recovery_rate": null,
+        "recovered": 0,
+        "recovery_rate": 0.0
+      },
+      "size_recall": {
+        "medium (40-100px)": {
+          "gt": 117,
+          "matched": 38,
+          "recall": 0.3248
+        },
+        "large (>=100px)": {
+          "gt": 5,
+          "matched": 1,
+          "recall": 0.2
+        }
+      },
+      "scale_shift_id_continuity": {
+        "stable": {
+          "pairs": 120,
+          "both_matched": 22,
+          "id_kept": 21,
+          "conditional_id_kept_rate": 0.9545454545454546,
+          "id_kept_rate": 0.175
+        },
+        "rapid_shift": {
+          "pairs": 0,
+          "both_matched": 0,
+          "id_kept": 0,
+          "conditional_id_kept_rate": null,
+          "id_kept_rate": null
+        }
+      }
+    }
+  },
+  "0016": {
+    "Car": {
+      "occlusion_recall": {
+        "0": {
+          "gt": 118,
+          "matched": 96,
+          "recall": 0.8136
+        },
+        "1": {
+          "gt": 718,
+          "matched": 372,
+          "recall": 0.5181
+        }
+      },
+      "occlusion_reappearance": {
+        "events": 5,
+        "matched_on_return": 4,
+        "matched_before": 3,
+        "conditional_recovery_rate": 0.6666666666666666,
+        "recovered": 2,
+        "recovery_rate": 0.4
+      },
+      "size_recall": {
+        "medium (40-100px)": {
+          "gt": 627,
+          "matched": 351,
+          "recall": 0.5598
+        },
+        "small (<40px)": {
+          "gt": 209,
+          "matched": 117,
+          "recall": 0.5598
+        }
+      },
+      "scale_shift_id_continuity": {
+        "stable": {
+          "pairs": 832,
+          "both_matched": 437,
+          "id_kept": 437,
+          "conditional_id_kept_rate": 1.0,
+          "id_kept_rate": 0.5252
+        },
+        "rapid_shift": {
+          "pairs": 0,
+          "both_matched": 0,
+          "id_kept": 0,
+          "conditional_id_kept_rate": null,
+          "id_kept_rate": null
+        }
+      }
+    },
+    "Pedestrian": {
+      "occlusion_recall": {
+        "0": {
+          "gt": 1304,
+          "matched": 979,
+          "recall": 0.7508
+        },
+        "1": {
+          "gt": 547,
+          "matched": 331,
+          "recall": 0.6051
+        },
+        "2": {
+          "gt": 160,
+          "matched": 18,
+          "recall": 0.1125
+        },
+        "3": {
+          "gt": 16,
+          "matched": 4,
+          "recall": 0.25
+        }
+      },
+      "occlusion_reappearance": {
+        "events": 42,
+        "matched_on_return": 31,
+        "matched_before": 29,
+        "conditional_recovery_rate": 0.6896551724137931,
+        "recovered": 20,
+        "recovery_rate": 0.4762
+      },
+      "size_recall": {
+        "large (>=100px)": {
+          "gt": 945,
+          "matched": 743,
+          "recall": 0.7862
+        },
+        "medium (40-100px)": {
+          "gt": 1061,
+          "matched": 589,
+          "recall": 0.5551
+        },
+        "small (<40px)": {
+          "gt": 21,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "scale_shift_id_continuity": {
+        "stable": {
+          "pairs": 2008,
+          "both_matched": 1215,
+          "id_kept": 1161,
+          "conditional_id_kept_rate": 0.9555555555555556,
+          "id_kept_rate": 0.5782
+        },
+        "rapid_shift": {
+          "pairs": 0,
+          "both_matched": 0,
+          "id_kept": 0,
+          "conditional_id_kept_rate": null,
+          "id_kept_rate": null
+        }
+      }
+    }
+  }
+}
