@@ -2,6 +2,10 @@
 
 Reproducible end-to-end 2D detection (**YOLOv8n**) and tracking (**ByteTrack** / high-confidence ablation) pipeline on **KITTI Tracking (`image_02`, `label_02`)** for **Car** and **Pedestrian**.
 
+## Pipeline diagram
+
+[Download the editable draw.io diagram](docs/KITTI-pipeline.drawio). Open it in diagrams.net to follow the pipeline, locate the code, and compare corrected and historical metrics for cars and pedestrians.
+
 ## Scope & Protocol
 
 - **Classes:** `Car` (class 0) and `Pedestrian` (class 1). Original `label_02` files remain untouched for official KITTI/TrackEval evaluation (preserving `Van`, `Person_sitting`, `DontCare`, truncation, and occlusion fields).
