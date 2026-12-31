@@ -46,6 +46,7 @@ def main() -> None:
     parser.add_argument("--new-track-thresh", type=float, default=0.40)
     parser.add_argument("--cmc", action="store_true", help="Enable foreground-masked optical-flow CMC.")
     parser.add_argument("--trail", type=int, default=20, help="Number of past centers to draw as motion trail.")
+    parser.add_argument("--coco-map", action="store_true", help="Map COCO class IDs (2->Car, 0->Pedestrian) when using yolov8n.pt.")
     parser.add_argument("--save", type=Path, default=None, help="Optional output MP4 path.")
     parser.add_argument("--no-show", action="store_true", help="Disable live display window.")
     args = parser.parse_args()
@@ -53,7 +54,10 @@ def main() -> None:
     with args.config.open("r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
-    id_to_class = {int(v): k for k, v in cfg["data"]["target_classes"].items()}
+    if args.coco_map:
+        id_to_class = {int(k): v for k, v in cfg["data"]["coco_to_kitti_class"].items()}
+    else:
+        id_to_class = {int(v): k for k, v in cfg["data"]["target_classes"].items()}
     target_classes = list(cfg["data"]["target_classes"].keys())
     trk_cfg = cfg["tracker"]
 
