@@ -1,0 +1,83 @@
+project:
+  name: KITTI-Tracking-2D
+  root: E:/KITTI-Tracking-2D
+  seed: 42
+
+data:
+  raw_root: E:/KITTI-Tracking-2D/data/raw
+  image_dir: E:/KITTI-Tracking-2D/data/raw/training/image_02
+  label_dir: E:/KITTI-Tracking-2D/data/raw/training/label_02
+  yolo_dir: E:/KITTI-Tracking-2D/data/yolo
+  splits_path: E:/KITTI-Tracking-2D/configs/splits.json
+  num_sequences: 21
+  split_counts:
+    train: 13
+    val: 4
+    test: 4
+  # Classes evaluated by official KITTI 2D tracking benchmark
+  target_classes:
+    Car: 0
+    Pedestrian: 1
+  # Optional distractor classes ignored during YOLO training labels (raw label_02 untouched)
+  # Van is treated as distractor for Car in TrackEval; Person_sitting for Pedestrian
+  coco_to_kitti_class:
+    2: Car          # COCO car
+    0: Pedestrian   # COCO person
+
+detector:
+  model_name: yolov8n.pt
+  imgsz: 960
+  batch_size: 4
+  epochs: 30
+  pilot_epochs: 1
+  amp: true
+  workers: 2
+  weight_decay: 0.0005
+  lr0: 0.002
+  lrf: 0.05
+  optimizer: AdamW
+  patience: 10
+  # Deliberate augmentation: preserve road geometry & small distant pedestrians
+  augmentation:
+    fliplr: 0.5
+    flipud: 0.0
+    mosaic: 0.0
+    mixup: 0.0
+    copy_paste: 0.0
+    scale: 0.25
+    translate: 0.05
+    degrees: 0.0
+    hsv_h: 0.01
+    hsv_s: 0.3
+    hsv_v: 0.3
+  inference:
+    # Keep low-confidence detections so ByteTrack can test second-stage association
+    conf: 0.05
+    iou: 0.6
+    max_det: 300
+
+tracker:
+  # Shared defaults for fair controlled comparison between high_conf and bytetrack
+  high_thresh: 0.5
+  low_thresh: 0.1
+  new_track_thresh: 0.55
+  match_thresh: 0.8
+  low_match_thresh: 0.5
+  track_buffer: 30
+  min_box_area: 10.0
+
+evaluation:
+  ignore_classes:
+    Car:
+      - Van
+      - DontCare
+    Pedestrian:
+      - Person_sitting
+      - DontCare
+  det_iou_thresholds:
+    - 0.5
+  det_conf_grid:
+    start: 0.1
+    stop: 0.9
+    step: 0.05
+

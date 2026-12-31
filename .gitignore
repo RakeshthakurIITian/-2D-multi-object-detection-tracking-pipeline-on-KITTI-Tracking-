@@ -1,0 +1,46 @@
+# Dataset (15+ GB raw archives & extracted images/labels)
+data/raw/
+data/yolo/
+*.zip
+*.tar
+*.tar.gz
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Generated pipeline artifacts (keep small eval summaries if desired)
+outputs/train/
+outputs/detections/
+outputs/tracks/
+outputs/visuals/
+outputs/eval/sanity_*/
+outputs/eval/track_*/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Python & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+

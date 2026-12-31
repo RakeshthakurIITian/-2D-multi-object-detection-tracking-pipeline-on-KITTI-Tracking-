@@ -1,0 +1,22 @@
+{
+  "mode": "pilot",
+  "run_name": "pilot_yolov8n",
+  "gpu": "NVIDIA GeForce RTX 2060",
+  "total_vram_mb": 6143.7,
+  "peak_vram_mb": 1108.1,
+  "epochs_run": 1,
+  "batch_size": 4,
+  "imgsz": 960,
+  "elapsed_seconds": 941.98,
+  "seconds_per_epoch": 941.98,
+  "projected_full_run_epochs": 30,
+  "projected_full_run_minutes": 470.99,
+  "save_dir": "E:\\KITTI-Tracking-2D\\outputs\\train\\pilot_yolov8n",
+  "metrics": {
+    "metrics/precision(B)": 0.55412,
+    "metrics/recall(B)": 0.37382,
+    "metrics/mAP50(B)": 0.40896,
+    "metrics/mAP50-95(B)": 0.18158,
+    "fitness": 0.18158
+  }
+}

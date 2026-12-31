@@ -1,0 +1,519 @@
+{
+  "split": "val",
+  "sequences": [
+    "0002",
+    "0011",
+    "0015",
+    "0017"
+  ],
+  "det_dir": "E:\\KITTI-Tracking-2D\\outputs\\detections\\finetuned_val",
+  "best": {
+    "high_thresh": 0.35,
+    "new_track_thresh": 0.4,
+    "low_thresh": 0.05,
+    "mean_HOTA": 48.683,
+    "Car": {
+      "HOTA": 58.068,
+      "DetA": 52.587,
+      "AssA": 64.62,
+      "MOTA": 58.051,
+      "IDF1": 73.558,
+      "IDSW": 42,
+      "Frag": 85,
+      "CLR_TP": 3142,
+      "CLR_FN": 1280,
+      "CLR_FP": 533
+    },
+    "Pedestrian": {
+      "HOTA": 39.298,
+      "DetA": 37.388,
+      "AssA": 41.483,
+      "MOTA": 44.742,
+      "IDF1": 59.264,
+      "IDSW": 21,
+      "Frag": 54,
+      "CLR_TP": 977,
+      "CLR_FN": 887,
+      "CLR_FP": 122
+    },
+    "tracker_config": {
+      "high_thresh": 0.35,
+      "low_thresh": 0.05,
+      "new_track_thresh": 0.4,
+      "match_thresh": 0.8,
+      "low_match_thresh": 0.5,
+      "track_buffer": 30,
+      "min_box_area": 10.0
+    }
+  },
+  "all_results": [
+    {
+      "high_thresh": 0.35,
+      "new_track_thresh": 0.4,
+      "low_thresh": 0.05,
+      "mean_HOTA": 48.683,
+      "Car": {
+        "HOTA": 58.068,
+        "DetA": 52.587,
+        "AssA": 64.62,
+        "MOTA": 58.051,
+        "IDF1": 73.558,
+        "IDSW": 42,
+        "Frag": 85,
+        "CLR_TP": 3142,
+        "CLR_FN": 1280,
+        "CLR_FP": 533
+      },
+      "Pedestrian": {
+        "HOTA": 39.298,
+        "DetA": 37.388,
+        "AssA": 41.483,
+        "MOTA": 44.742,
+        "IDF1": 59.264,
+        "IDSW": 21,
+        "Frag": 54,
+        "CLR_TP": 977,
+        "CLR_FN": 887,
+        "CLR_FP": 122
+      },
+      "tracker_config": {
+        "high_thresh": 0.35,
+        "low_thresh": 0.05,
+        "new_track_thresh": 0.4,
+        "match_thresh": 0.8,
+        "low_match_thresh": 0.5,
+        "track_buffer": 30,
+        "min_box_area": 10.0
+      }
+    },
+    {
+      "high_thresh": 0.45,
+      "new_track_thresh": 0.5,
+      "low_thresh": 0.05,
+      "mean_HOTA": 48.652,
+      "Car": {
+        "HOTA": 57.322,
+        "DetA": 51.325,
+        "AssA": 64.462,
+        "MOTA": 57.96,
+        "IDF1": 74.122,
+        "IDSW": 34,
+        "Frag": 75,
+        "CLR_TP": 2973,
+        "CLR_FN": 1449,
+        "CLR_FP": 376
+      },
+      "Pedestrian": {
+        "HOTA": 39.982,
+        "DetA": 35.761,
+        "AssA": 44.786,
+        "MOTA": 43.509,
+        "IDF1": 59.595,
+        "IDSW": 21,
+        "Frag": 46,
+        "CLR_TP": 917,
+        "CLR_FN": 947,
+        "CLR_FP": 85
+      },
+      "tracker_config": {
+        "high_thresh": 0.45,
+        "low_thresh": 0.05,
+        "new_track_thresh": 0.5,
+        "match_thresh": 0.8,
+        "low_match_thresh": 0.5,
+        "track_buffer": 30,
+        "min_box_area": 10.0
+      }
+    },
+    {
+      "high_thresh": 0.3,
+      "new_track_thresh": 0.35,
+      "low_thresh": 0.05,
+      "mean_HOTA": 48.555,
+      "Car": {
+        "HOTA": 57.554,
+        "DetA": 52.802,
+        "AssA": 63.308,
+        "MOTA": 57.825,
+        "IDF1": 72.27,
+        "IDSW": 52,
+        "Frag": 92,
+        "CLR_TP": 3210,
+        "CLR_FN": 1212,
+        "CLR_FP": 601
+      },
+      "Pedestrian": {
+        "HOTA": 39.556,
+        "DetA": 37.597,
+        "AssA": 41.793,
+        "MOTA": 44.528,
+        "IDF1": 58.533,
+        "IDSW": 22,
+        "Frag": 55,
+        "CLR_TP": 994,
+        "CLR_FN": 870,
+        "CLR_FP": 142
+      },
+      "tracker_config": {
+        "high_thresh": 0.3,
+        "low_thresh": 0.05,
+        "new_track_thresh": 0.35,
+        "match_thresh": 0.8,
+        "low_match_thresh": 0.5,
+        "track_buffer": 30,
+        "min_box_area": 10.0
+      }
+    },
+    {
+      "high_thresh": 0.25,
+      "new_track_thresh": 0.3,
+      "low_thresh": 0.05,
+      "mean_HOTA": 48.257,
+      "Car": {
+        "HOTA": 57.593,
+        "DetA": 53.228,
+        "AssA": 62.926,
+        "MOTA": 57.983,
+        "IDF1": 72.485,
+        "IDSW": 61,
+        "Frag": 104,
+        "CLR_TP": 3272,
+        "CLR_FN": 1150,
+        "CLR_FP": 647
+      },
+      "Pedestrian": {
+        "HOTA": 38.92,
+        "DetA": 37.562,
+        "AssA": 40.486,
+        "MOTA": 42.489,
+        "IDF1": 57.482,
+        "IDSW": 32,
+        "Frag": 59,
+        "CLR_TP": 997,
+        "CLR_FN": 867,
+        "CLR_FP": 173
+      },
+      "tracker_config": {
+        "high_thresh": 0.25,
+        "low_thresh": 0.05,
+        "new_track_thresh": 0.3,
+        "match_thresh": 0.8,
+        "low_match_thresh": 0.5,
+        "track_buffer": 30,
+        "min_box_area": 10.0
+      }
+    },
+    {
+      "high_thresh": 0.4,
+      "new_track_thresh": 0.45,
+      "low_thresh": 0.05,
+      "mean_HOTA": 48.194,
+      "Car": {
+        "HOTA": 57.271,
+        "DetA": 51.902,
+        "AssA": 63.684,
+        "MOTA": 57.689,
+        "IDF1": 73.081,
+        "IDSW": 46,
+        "Frag": 84,
+        "CLR_TP": 3068,
+        "CLR_FN": 1354,
+        "CLR_FP": 471
+      },
+      "Pedestrian": {
+        "HOTA": 39.116,
+        "DetA": 37.008,
+        "AssA": 41.484,
+        "MOTA": 44.957,
+        "IDF1": 59.621,
+        "IDSW": 15,
+        "Frag": 45,
+        "CLR_TP": 947,
+        "CLR_FN": 917,
+        "CLR_FP": 94
+      },
+      "tracker_config": {
+        "high_thresh": 0.4,
+        "low_thresh": 0.05,
+        "new_track_thresh": 0.45,
+        "match_thresh": 0.8,
+        "low_match_thresh": 0.5,
+        "track_buffer": 30,
+        "min_box_area": 10.0
+      }
+    },
+    {
+      "high_thresh": 0.4,
+      "new_track_thresh": 0.45,
+      "low_thresh": 0.1,
+      "mean_HOTA": 48.15,
+      "Car": {
+        "HOTA": 56.863,
+        "DetA": 52.25,
+        "AssA": 62.369,
+        "MOTA": 59.181,
+        "IDF1": 72.883,
+        "IDSW": 45,
+        "Frag": 81,
+        "CLR_TP": 3029,
+        "CLR_FN": 1393,
+        "CLR_FP": 367
+      },
+      "Pedestrian": {
+        "HOTA": 39.437,
+        "DetA": 36.356,
+        "AssA": 42.903,
+        "MOTA": 44.85,
+        "IDF1": 59.476,
+        "IDSW": 17,
+        "Frag": 46,
+        "CLR_TP": 927,
+        "CLR_FN": 937,
+        "CLR_FP": 74
+      },
+      "tracker_config": {
+        "high_thresh": 0.4,
+        "low_thresh": 0.1,
+        "new_track_thresh": 0.45,
+        "match_thresh": 0.8,
+        "low_match_thresh": 0.5,
+        "track_buffer": 30,
+        "min_box_area": 10.0
+      }
+    },
+    {
+      "high_thresh": 0.45,
+      "new_track_thresh": 0.5,
+      "low_thresh": 0.1,
+      "mean_HOTA": 47.697,
+      "Car": {
+        "HOTA": 56.722,
+        "DetA": 51.441,
+        "AssA": 62.987,
+        "MOTA": 58.548,
+        "IDF1": 72.95,
+        "IDSW": 38,
+        "Frag": 78,
+        "CLR_TP": 2938,
+        "CLR_FN": 1484,
+        "CLR_FP": 311
+      },
+      "Pedestrian": {
+        "HOTA": 38.672,
+        "DetA": 35.412,
+        "AssA": 42.362,
+        "MOTA": 43.509,
+        "IDF1": 58.183,
+        "IDSW": 18,
+        "Frag": 44,
+        "CLR_TP": 897,
+        "CLR_FN": 967,
+        "CLR_FP": 68
+      },
+      "tracker_config": {
+        "high_thresh": 0.45,
+        "low_thresh": 0.1,
+        "new_track_thresh": 0.5,
+        "match_thresh": 0.8,
+        "low_match_thresh": 0.5,
+        "track_buffer": 30,
+        "min_box_area": 10.0
+      }
+    },
+    {
+      "high_thresh": 0.5,
+      "new_track_thresh": 0.55,
+      "low_thresh": 0.05,
+      "mean_HOTA": 47.517,
+      "Car": {
+        "HOTA": 56.545,
+        "DetA": 51.007,
+        "AssA": 63.13,
+        "MOTA": 58.141,
+        "IDF1": 72.992,
+        "IDSW": 31,
+        "Frag": 63,
+        "CLR_TP": 2900,
+        "CLR_FN": 1522,
+        "CLR_FP": 298
+      },
+      "Pedestrian": {
+        "HOTA": 38.489,
+        "DetA": 34.561,
+        "AssA": 42.957,
+        "MOTA": 42.865,
+        "IDF1": 58.188,
+        "IDSW": 14,
+        "Frag": 40,
+        "CLR_TP": 882,
+        "CLR_FN": 982,
+        "CLR_FP": 69
+      },
+      "tracker_config": {
+        "high_thresh": 0.5,
+        "low_thresh": 0.05,
+        "new_track_thresh": 0.55,
+        "match_thresh": 0.8,
+        "low_match_thresh": 0.5,
+        "track_buffer": 30,
+        "min_box_area": 10.0
+      }
+    },
+    {
+      "high_thresh": 0.5,
+      "new_track_thresh": 0.55,
+      "low_thresh": 0.1,
+      "mean_HOTA": 47.204,
+      "Car": {
+        "HOTA": 56.01,
+        "DetA": 51.096,
+        "AssA": 61.843,
+        "MOTA": 58.774,
+        "IDF1": 72.194,
+        "IDSW": 31,
+        "Frag": 68,
+        "CLR_TP": 2873,
+        "CLR_FN": 1549,
+        "CLR_FP": 243
+      },
+      "Pedestrian": {
+        "HOTA": 38.398,
+        "DetA": 34.669,
+        "AssA": 42.651,
+        "MOTA": 42.918,
+        "IDF1": 58.336,
+        "IDSW": 13,
+        "Frag": 42,
+        "CLR_TP": 875,
+        "CLR_FN": 989,
+        "CLR_FP": 62
+      },
+      "tracker_config": {
+        "high_thresh": 0.5,
+        "low_thresh": 0.1,
+        "new_track_thresh": 0.55,
+        "match_thresh": 0.8,
+        "low_match_thresh": 0.5,
+        "track_buffer": 30,
+        "min_box_area": 10.0
+      }
+    },
+    {
+      "high_thresh": 0.35,
+      "new_track_thresh": 0.4,
+      "low_thresh": 0.1,
+      "mean_HOTA": 46.664,
+      "Car": {
+        "HOTA": 56.73,
+        "DetA": 53.114,
+        "AssA": 61.011,
+        "MOTA": 59.928,
+        "IDF1": 72.695,
+        "IDSW": 44,
+        "Frag": 87,
+        "CLR_TP": 3106,
+        "CLR_FN": 1316,
+        "CLR_FP": 412
+      },
+      "Pedestrian": {
+        "HOTA": 36.599,
+        "DetA": 36.69,
+        "AssA": 36.698,
+        "MOTA": 44.206,
+        "IDF1": 53.844,
+        "IDSW": 21,
+        "Frag": 56,
+        "CLR_TP": 954,
+        "CLR_FN": 910,
+        "CLR_FP": 109
+      },
+      "tracker_config": {
+        "high_thresh": 0.35,
+        "low_thresh": 0.1,
+        "new_track_thresh": 0.4,
+        "match_thresh": 0.8,
+        "low_match_thresh": 0.5,
+        "track_buffer": 30,
+        "min_box_area": 10.0
+      }
+    },
+    {
+      "high_thresh": 0.3,
+      "new_track_thresh": 0.35,
+      "low_thresh": 0.1,
+      "mean_HOTA": 46.638,
+      "Car": {
+        "HOTA": 56.169,
+        "DetA": 53.641,
+        "AssA": 59.328,
+        "MOTA": 60.154,
+        "IDF1": 71.011,
+        "IDSW": 56,
+        "Frag": 104,
+        "CLR_TP": 3183,
+        "CLR_FN": 1239,
+        "CLR_FP": 467
+      },
+      "Pedestrian": {
+        "HOTA": 37.107,
+        "DetA": 37.142,
+        "AssA": 37.254,
+        "MOTA": 44.26,
+        "IDF1": 55.571,
+        "IDSW": 25,
+        "Frag": 55,
+        "CLR_TP": 974,
+        "CLR_FN": 890,
+        "CLR_FP": 124
+      },
+      "tracker_config": {
+        "high_thresh": 0.3,
+        "low_thresh": 0.1,
+        "new_track_thresh": 0.35,
+        "match_thresh": 0.8,
+        "low_match_thresh": 0.5,
+        "track_buffer": 30,
+        "min_box_area": 10.0
+      }
+    },
+    {
+      "high_thresh": 0.25,
+      "new_track_thresh": 0.3,
+      "low_thresh": 0.1,
+      "mean_HOTA": 46.43,
+      "Car": {
+        "HOTA": 56.723,
+        "DetA": 53.917,
+        "AssA": 60.224,
+        "MOTA": 60.154,
+        "IDF1": 71.851,
+        "IDSW": 59,
+        "Frag": 112,
+        "CLR_TP": 3225,
+        "CLR_FN": 1197,
+        "CLR_FP": 506
+      },
+      "Pedestrian": {
+        "HOTA": 36.136,
+        "DetA": 37.052,
+        "AssA": 35.422,
+        "MOTA": 42.65,
+        "IDF1": 54.345,
+        "IDSW": 35,
+        "Frag": 58,
+        "CLR_TP": 979,
+        "CLR_FN": 885,
+        "CLR_FP": 149
+      },
+      "tracker_config": {
+        "high_thresh": 0.25,
+        "low_thresh": 0.1,
+        "new_track_thresh": 0.3,
+        "match_thresh": 0.8,
+        "low_match_thresh": 0.5,
+        "track_buffer": 30,
+        "min_box_area": 10.0
+      }
+    }
+  ]
+}
